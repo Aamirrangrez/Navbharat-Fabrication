@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="sandbox;"/>
+
+    <title>Heavy Duty Meter Boxes | Premium Quality</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        :root {
+            --primary: #2a5f8a;
+            --primary-light: #000000;
+            --secondary: #0060ba;
+            --light: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #6c757d;
+            --dark: #343a40;
+            --gold: #123458;
+            --gold-light: #e6c873;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            user-select: none;
+            cursor:default;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        /* Preloader Animation */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .preloader.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    perspective: 800px;
+}
+
+.loader-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: var(--primary);
+    border-bottom-color: var(--primary-light);
+    animation: rotate 1.5s linear infinite;
+}
+
+.loader-inner:before,
+.loader-inner:after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+}
+
+.loader-inner:before {
+    border-top-color: var(--secondary);
+    border-bottom-color: var(--secondary);
+    animation: rotate 3s linear infinite reverse;
+}
+
+.loader-inner:after {
+    border-top-color: var(--gold);
+    border-bottom-color: var(--gold-light);
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+        0% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(50deg) scale(0.5);
+    }
+    20% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(90deg) scale(1);
+    }
+    40% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(180deg) scale(3);
+    }
+    60% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(270deg) scale(5);
+    }
+    80% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(360deg) scale(7);
+    }
+    100% {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(4500deg) scale(8);
+    }
+}
+
+.loader-pulse {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, 
+                rgba(42, 95, 138, 0.3) 0%, 
+                transparent 70%);
+    border-radius: 50%;
+    animation: pulse 2s ease-out infinite;
+    opacity: 0;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Header with Animation */
+        header {
+            background-color: var(--light);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        header.hide {
+            transform: translateY(-100%);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            color: var(--gold);
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            transform: rotate(90deg);
+        }
+
+        /* Hero Section with Parallax */
+        .hero {
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), 
+                        url('https://images.unsplash.com/photo-1605152276897-4f618f831968?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to top, var(--light), transparent);
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: var(--dark-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: var(--light);
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--light);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            color: var(--primary);
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            margin-left: 15px;
+        }
+
+        .btn-outline:hover {
+            color: var(--light);
+        }
+
+        .btn-outline::before {
+            background-color: var(--primary);
+        }
+
+        /* Floating Animation */
+        
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 10%;
+            background-color: var(--light-gray);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: var(--gold-light);
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: pulse 8s infinite linear;
+        }
+
+        .about::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background-color: var(--primary-light);
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: pulse 10s infinite linear reverse;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.3s;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold);
+            animation: expand 0.8s ease forwards 0.6s;
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+
+        @keyframes expand {
+            to { transform: translateX(-50%) scaleX(1); }
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 18px;
+            color: var(--dark-gray);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.5s;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 10%;
+            background-color: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .products::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(42,95,138,0.05) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 1;
+        }
+.product-card {
+    background-color: var(--light);
+    border-radius: 8px;
+    overflow: hidden;
+    /* box-shadow: var(--shadow-hover);*/
+    box-shadow:1px 1px 8px gray;
+    transition: all 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateY(50px);
+    opacity: 0;
+}
+
+/* Animation when card enters viewport */
+.product-card.in-view {
+    transform: translateY(0);
+    opacity: 1;
+    animation: fadeInUp 0.8s ease forwards;
+    animation-delay: calc(var(--delay) * 0.1s);
+}
+
+@keyframes fadeInUp {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Card lift effect when in view */
+.product-card.in-view {
+    transform: translateY(-10px) scale(1.02);
+    /* box-shadow: var(--shadow-hover); */
+}
+.product-img {
+    height: 250px;
+    background-color: var(--medium-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: scale-down;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); /* smooth springy zoom */
+}
+
+/* On scroll/in-view animation */
+.product-card.product-card:hover .product-img img {
+    transform: scale(1.1);
+}
+
+/* 👇 Hover on the entire card — image slightly zooms */
+.product-card:hover .product-img img {
+    transform: scale(1.08);
+}
+
+.product-card:hover{
+    
+    box-shadow:10px 10px 10px gray;
+
+}
+
+.product-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: var(--gold);
+    color: var(--light);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transform: translateY(-20px);
+    opacity: 0;
+    transition: all 0.3s ease 0.2s;
+}
+
+.product-card.in-view .product-tag {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.product-content {
+    padding: 25px;
+    position: relative;
+}
+
+.product-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 5px;
+    background-color: var(--gold);
+    transition: width 0.5s ease;
+}
+
+.product-card.in-view .product-content::before {
+    width: 100%;
+}
+
+.product-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--primary);
+    transition: color 0.3s ease;
+}
+
+.product-card.in-view .product-title {
+    color: var(--gold);
+}
+
+.product-specs {
+    margin-bottom: 15px;
+    color: var(--dark-gray);
+}
+
+.product-specs span {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.product-features {
+    list-style-type: none;
+    margin-bottom: 20px;
+}
+
+.product-features li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 25px;
+    transform: translateX(-10px);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.product-card.in-view .product-features li {
+    transform: translateX(0);
+    opacity: 1;
+    transition-delay: calc(var(--li-delay) * 0.1s);
+}
+        .product-features li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        /* Quality Section */
+        .quality {
+            padding: 100px 10%;
+            background-color: var(--light-gray);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quality-badge {
+            background-color: var(--light);
+            display: inline-block;
+            padding: 30px;
+            border-radius: 50%;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            position: relative;
+            transform: scale(0);
+            animation: scaleIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.5s;
+        }
+
+        @keyframes scaleIn {
+            to { transform: scale(1); }
+        }
+
+        .quality-badge i {
+            font-size: 50px;
+            color: var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        .quality h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--primary);
+            position: relative;
+        }
+
+        .quality p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 18px;
+            color: var(--dark-gray);
+        }
+
+        /* Floating Particles Background */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: var(--gold-light);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--light);
+            padding: 50px 10% 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/diagonal-striped-brick.png');
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column {
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+            animation-delay: calc(var(--delay) * 0.2s);
+            transition:all 0.5s ease-in-out;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+
+            
+        }
+
+        .footer-column p, .footer-column a {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 15px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+
+        }
+        .ccu{
+            width:fit-content;
+            transition:ease-in 0.8;
+        }
+        .footer-column a:hover {
+            color: var(--light);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--gold);
+            color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background-color: var(--light);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+                transition: 0.3s;
+                z-index: 999;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                padding-top: 100px;
+                height: auto;
+                padding-bottom: 80px;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+                display: block;
+            }
+
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+
+            .hero-content {
+                padding: 0 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+    <div class="loader-inner"></div>
+    <div class="loader-inner"></div>
+    <div class="loader-pulse"></div>
+</div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo" style="display: flex; align-items: center; text-decoration: none;">
+    <img src="logo.png" alt="Navbharat Fabrication Logo" style="height: 70px; margin-right: 10px;">
+    <div style="display: flex; flex-direction: column; line-height: 1.2;">
+        <span style="font-size: 1.2em; font-weight: bold;">Navbharat</span>
+        <span style="font-size: 0.9em;">Fabrication</span>
+    </div>
+</a>
+        
+        <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#quality">Quality</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 style="margin-top: 10%;">Premium Quality M.S.Pannel Box</h1>
+            <p>Durable, secure, and built to last - our heavy-duty meter boxes protect your valuable equipment in all conditions.</p>
+            <div>
+                <a href="#products" class="btn">View Products</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+
+        <!-- Floating Particles -->
+        <div class="particles" id="particles"></div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Our Products</h2>
+        <p>Our meter boxes are engineered for maximum durability and security. With premium materials and superior craftsmanship, we provide solutions that stand the test of time and protect your valuable equipment.</p>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">Our Products</h2>
+        <div class="products-container">
+            <!-- Product 1 -->
+            <div class="product-card" style="--delay: 1">
+                <div class="product-img">
+                    <img src="Meter Box R.png" alt="Meter Box R" class="floating">
+                    <span class="product-tag">Popular</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Meter Box Mini</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 14x12x6 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Locking System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 1 -->
+            <div class="product-card" style="--delay: 1">
+                <div class="product-img">
+                    <img src="Meter Box R.png" alt="Meter Box R" class="floating">
+                    <span class="product-tag">Popular</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Meter Box R</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 17x14x6 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Locking System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card" style="--delay: 2">
+                <div class="product-img">
+                    <img src="Cosmo Mini.png" alt="Cosmo Mini" class="floating">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Cosmo Mini</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 15x18x6.5 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Locking System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card" style="--delay: 3">
+                <div class="product-img">
+                    <img src="Cosmo Small.png" alt="Cosmo Small" class="floating">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Cosmo Small</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 17x20x7 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Locking System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card" style="--delay: 4">
+                <div class="product-img">
+                    <img src="Cosmo 24.png" alt="Cosmo 24" class="floating">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Cosmo 24"</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 17x24x7 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Locking System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card" style="--delay: 5">
+                <div class="product-img">
+                    <img src="5 H-R.png" alt="5 H-R" class="floating">
+                    <span class="product-tag">Premium</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">5 H-R</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 18x24x8.5 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Godrej type Lock System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card" style="--delay: 6">
+                <div class="product-img">
+                    <img src="6g Model.png" alt="6 Sg Model" class="floating">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title"> 5g Model</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 19x22x7 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Locking System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+        
+            <!-- Product 8 -->
+            <div class="product-card" style="--delay: 8">
+                <div class="product-img">
+                    <img src="10 H-R.png" alt="8 10 H-R" class="floating">
+                    <span class="product-tag">Premium</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title"> 10 H-R</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 26.5x24x8.5 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Godrej type Lock System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 9 -->
+            <div class="product-card" style="--delay: 9">
+                <div class="product-img">
+                    <img src="10 H-R.png" alt="9 15 H-R" class="floating">
+                    <span class="product-tag">Premium</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title"> 15 H-R</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 30x26x8.5 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Godrej type Lock System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 10 -->
+            <div class="product-card" style="--delay: 10">
+                <div class="product-img">
+                    <img src="Big-1.png" alt="Big - 1" class="floating">
+                    <span class="product-tag">Heavy Duty</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Big - 1</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 30x36x10 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Godrej type Lock System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 11 -->
+            <div class="product-card" style="--delay: 11">
+                <div class="product-img">
+                    <img src="Big-1.png" alt="Big - 2" class="floating">
+                    <span class="product-tag">Heavy Duty</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Big - 2</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 36x36x10 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Godrej type Lock System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 12 -->
+            <div class="product-card" style="--delay: 12">
+                <div class="product-img">
+                    <img src="Big-3.png" alt="Big - 3" class="floating">
+                    <span class="product-tag">Heavy Duty</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Big - 3</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 36x48x12 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Lock System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Product 13 -->
+            <!-- <div class="product-card" style="--delay: 13">
+                <div class="product-img">
+                    <img src="https://via.placeholder.com/300x300/f8f9fa/2a5f8a?text=8+Somo" alt="8 Somo" class="floating">
+                    <span class="product-tag">Premium</span>
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">8 Somo</h3>
+                    <div class="product-specs">
+                        <span><strong>Size:</strong> 24x36x10 inch</span>
+                    </div>
+                    <ul class="product-features">
+                        <li style="--li-delay: 1">With ply fitting</li>
+                        <li style="--li-delay: 2">Godrej type Lock System</li>
+                        <li style="--li-delay: 3">Powder Coating Paint</li>
+                    </ul>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Quality Section -->
+    <section class=" quality" id="quality">
+        <div class="quality-badge">
+            <i class="fas fa-award"></i>
+        </div>
+        <h2>Trust The Quality</h2>
+        <p>Our meter boxes are manufactured with the highest quality materials and strict quality control measures to ensure durability, security, and long-lasting performance in all environmental conditions.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer  id="contact">
+        <div class="footer-content">
+            <div class="footer-column" style="--delay: 1">
+                <h3>About Us</h3>
+                <p>We specialize in manufacturing premium quality meter boxes that provide superior protection and security for your valuable equipment.</p>
+            </div>
+            <div class="footer-column" style="--delay: 2">
+                <h3>Quick Links</h3>
+                <a class="ccu" href="#home">Home</a>
+                <a class="ccu" href="#about">About</a>
+                <a class="ccu" href="#products">Products</a>
+                <a class="ccu" href="#quality">Quality</a>
+                <a class="ccu" href="#contact">Contact</a>
+            </div>
+            <div class="footer-column" style="--delay: 3">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 173,Industrial Estate, Hotgo Road, Solapur, Maharashtra</p>
+                <div class="social-links">
+                <a href="https://maps.app.goo.gl/CHJH3ogFfxSn9Tfe8"><i class="fas fa-map-marker-alt"></i></a>
+                <a href="https://wa.me/+917588573736"><i class="fab fa-whatsapp"></i></a>
+</a>
+                    <a href="https://t.me/@AAMIRRANGREZZ"><i class="fab fa-telegram"></i></a>
+                    <a href="mailto:navbharatfabrication@gmail.com"><i class="fas fa-envelope"></i></a>
+                    <a href="tel:+917588573736"><i class="fas fa-phone"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Navbharatfabrication. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#home" class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Typing animation (unchanged, already efficient)
+    const logo = document.querySelector('.logo');
+    if (logo) {
+        const navbharatText = logo.querySelector('span:first-child');
+        const fabricationText = logo.querySelector('span:last-child');
+        
+        const navbharatOriginal = navbharatText.textContent;
+        const fabricationOriginal = fabricationText.textContent;
+        
+        navbharatText.textContent = '';
+        fabricationText.textContent = '';
+        
+        const cursor = document.createElement('span');
+        cursor.className = 'typing-cursor';
+        cursor.innerHTML = '|';
+        cursor.style.cssText = `
+            color: var(--primary);
+            animation: blink 1s step-end infinite;
+            margin-left: 2px;
+            display: inline-block;
+            font-weight: bold;
+            vertical-align: text-top;
+        `;
+        
+        document.head.insertAdjacentHTML('beforeend', `
+            <style>
+                @keyframes blink {
+                    from, to { opacity: 1; }
+                    50% { opacity: 0; }
+                }
+            </style>
+        `);
+        
+        function typeWriter(element, text, speed, callback) {
+            let i = 0;
+            element.appendChild(cursor);
+            
+            function type() {
+                if (i < text.length) {
+                    element.insertBefore(document.createTextNode(text.charAt(i)), cursor);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    element.removeChild(cursor);
+                    if (callback) callback();
+                }
+            }
+            type();
+        }
+        
+        setTimeout(() => {
+            typeWriter(navbharatText, navbharatOriginal, 120, () => {
+                fabricationText.appendChild(cursor);
+                setTimeout(() => {
+                    typeWriter(fabricationText, fabricationOriginal, 100, () => {
+                        fabricationText.style.fontWeight = '600';
+                        
+                        logo.addEventListener('mouseenter', () => {
+                            logo.style.transform = 'scale(1.02)';
+                            navbharatText.style.textShadow = '0 0 8px rgba(42, 95, 138, 0.4)';
+                            fabricationText.style.textShadow = '0 0 8px rgba(58, 127, 184, 0.4)';
+                        });
+                        
+                        logo.addEventListener('mouseleave', () => {
+                            logo.style.transform = 'scale(1)';
+                            navbharatText.style.textShadow = 'none';
+                            fabricationText.style.textShadow = 'none';
+                        });
+                    });
+                }, 70);
+            });
+        }, 1000);
+    }
+
+    // Hero particles with optimized animation
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        const particlesContainer = document.getElementById('particles');
+        if (particlesContainer) {
+            // Pre-calculate styles
+            document.head.insertAdjacentHTML('beforeend', `
+                <style>
+                    .particle {
+                        position: absolute;
+                        pointer-events: none;
+                        will-change: transform, opacity;
+                    }
+                    .hero {
+                        transition: background 3s ease;
+                        position: relative;
+                        overflow: hidden;
+                    }
+                </style>
+            `);
+            
+            // Batch DOM operations
+            const particlesFragment = document.createDocumentFragment();
+            const particleCount = 50;
+            const colors = [
+                'rgba(42, 95, 138, OPACITY)',
+                'rgba(67, 104, 130, OPACITY)',
+                'rgba(92, 113, 122, OPACITY)',
+                'rgba(138, 149, 151, OPACITY)',
+                'rgba(189, 195, 199, OPACITY)'
+            ];
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 6 + 2;
+                const opacity = Math.random() * 0.6 + 0.2;
+                const color = colors[Math.floor(Math.random() * colors.length)].replace('OPACITY', opacity);
+                const tx = (Math.random() > 0.5 ? '-' : '') + (Math.random() * 50 + 20);
+                const ty = Math.random() * 50 + 20;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                    background: ${color};
+                    border-radius: ${Math.random() > 0.7 ? '50%' : '2px'};
+                    animation: float-${i} ${Math.random() * 15 + 10}s linear ${Math.random() * 5}s infinite;
+                    transform: rotate(${Math.random() * 360}deg);
+                `;
+                
+                // Individual keyframes for better performance
+                document.head.insertAdjacentHTML('beforeend', `
+                    <style>
+                        @keyframes float-${i} {
+                            0%, 100% {
+                                transform: translate(0, 0) rotate(${Math.random() * 360}deg);
+                                opacity: 1;
+                            }
+                            50% {
+                                transform: translate(${tx}px, ${ty}px) rotate(180deg);
+                                opacity: 0.7;
+                            }
+                        }
+                    </style>
+                `);
+                
+                particlesFragment.appendChild(particle);
+            }
+            particlesContainer.appendChild(particlesFragment);
+            
+            // Optimized mousemove handler
+            hero.addEventListener('mousemove', (e) => {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                const particles = document.querySelectorAll('.particle');
+                
+                requestAnimationFrame(() => {
+                    particles.forEach(particle => {
+                        const speedX = parseFloat(particle.dataset.speedX) || Math.random() * 2 - 1;
+                        const speedY = parseFloat(particle.dataset.speedY) || Math.random() * 2 - 1;
+                        particle.style.transform = `translate(${speedX * 20 * x}px, ${speedY * 20 * y}px)`;
+                    });
+                });
+            });
+        }
+    }
+
+    // Product cards with IntersectionObserver
+    const productCards = document.querySelectorAll('.product-card');
+    if (productCards.length) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+
+        productCards.forEach(card => {
+            observer.observe(card);
+            
+            card.style.transition = 'transform 0.3s ease, box-shadow 0.3s ease';
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.03)';
+                card.style.boxShadow = '0 15px 30px rgba(42, 95, 138, 0.3)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+                card.style.boxShadow = '';
+            });
+        });
+    }
+
+    // 3D Canvas Background (optimized)
+    const productsSection = document.querySelector('.products');
+    if (productsSection) {
+        const existingCanvas = productsSection.querySelector('canvas');
+        if (existingCanvas) existingCanvas.remove();
+        
+        const canvas = document.createElement('canvas');
+        canvas.style.cssText = `
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            opacity: 0.6;
+            pointer-events: none;
+        `;
+        productsSection.insertBefore(canvas, productsSection.firstChild);
+        
+        function resizeCanvas() {
+            canvas.width = productsSection.offsetWidth;
+            canvas.height = productsSection.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        const ctx = canvas.getContext('2d');
+        const particles = [];
+        const particleCount = 150;
+        const colors = ['#2a5f8a', '#3a7fb8', '#4a8bc9', '#6c757d', '#e9ecef'];
+        
+        // Optimized Particle class
+        class Particle {
+            constructor() {
+                this.reset();
+                this.angle = Math.random() * Math.PI * 2;
+                this.speedFactor = 1;
+            }
+            
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = (Math.random() * 3 - 1.5) * this.speedFactor;
+                this.speedY = (Math.random() * 3 - 1.5) * this.speedFactor;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.originalZ = Math.random() * 5;
+                this.z = this.originalZ;
+            }
+            
+            update() {
+                this.angle += 0.01;
+                this.z = this.originalZ + Math.sin(this.angle) * 2;
+                
+                this.x += this.speedX * (this.z/5);
+                this.y += this.speedY * (this.z/5);
+                
+                if (this.x > canvas.width + 20 || this.x < -20 || 
+                    this.y > canvas.height + 20 || this.y < -20) {
+                    this.reset();
+                }
+            }
+            
+            draw() {
+                const size = Math.max(1, this.size * (this.z/5));
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        // Initialize particles
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+        
+        // Optimized animation loop
+        let lastTime = 0;
+        const animate = (currentTime) => {
+            requestAnimationFrame(animate);
+            
+            // Throttle connections drawing to every other frame
+            const drawConnections = currentTime - lastTime > 16;
+            lastTime = drawConnections ? currentTime : lastTime;
+            
+            // Semi-transparent clear for trails
+            ctx.fillStyle = 'rgba(248, 249, 250, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Update all particles
+            particles.forEach(p => p.update());
+            
+            // Draw connections (less frequently)
+            if (drawConnections) {
+                for (let i = 0; i < particles.length; i += 2) {
+                    const p1 = particles[i];
+                    for (let j = i + 1; j < particles.length; j += 2) {
+                        const p2 = particles[j];
+                        const dx = p1.x - p2.x;
+                        const dy = p1.y - p2.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 100) {
+                            ctx.strokeStyle = `${p1.color}${Math.floor((1 - distance/100) * 30).toString(16).padStart(2, '0')}`;
+                            ctx.lineWidth = 0.5;
+                            ctx.beginPath();
+                            ctx.moveTo(p1.x, p1.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+            
+            // Draw particles
+            particles.forEach(p => p.draw());
+        };
+        
+        animate(0);
+    }
+
+    // Common UI interactions
+    // Preloader
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const preloader = document.querySelector('.preloader');
+            if (preloader) preloader.classList.add('fade-out');
+        }, 1000);
+    });
+
+    // Mobile Menu
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    if (menuToggle && nav) {
+        menuToggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            menuToggle.innerHTML = nav.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                if (menuToggle) menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+    }
+    
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Header scroll effect
+    let lastScroll = 0;
+    const header = document.querySelector('header');
+    if (header) {
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll <= 0) {
+                header.classList.remove('hide');
+            } else if (currentScroll > lastScroll && !header.classList.contains('hide')) {
+                header.classList.add('hide');
+            } else if (currentScroll < lastScroll && header.classList.contains('hide')) {
+                header.classList.remove('hide');
+            }
+            lastScroll = currentScroll;
+        }, { passive: true });
+    }
+
+    // Back to top button
+    const backToTopBtn = document.querySelector('.back-to-top');
+    if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+            backToTopBtn.classList.toggle('active', window.pageYOffset > 300);
+        }, { passive: true });
+    }
+
+    // Additional particles (unchanged)
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        if (particlesContainer) {
+            const particleCount = 20;
+            const fragment = document.createDocumentFragment();
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 4 + 2;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${Math.random() * 100}%;
+                    bottom: -${size}px;
+                    animation-duration: ${Math.random() * 10 + 10}s;
+                    animation-delay: ${Math.random() * 10}s;
+                `;
+                
+                fragment.appendChild(particle);
+            }
+            particlesContainer.appendChild(fragment);
+        }
+    }
+    createParticles();
+
+    // Scroll animations
+    const animateOnScroll = () => {
+        const elements = document.querySelectorAll('.section-title, .about p, .product-card, .footer-column');
+        const windowHeight = window.innerHeight;
+        
+        elements.forEach(element => {
+            const elementPosition = element.getBoundingClientRect().top;
+            if (elementPosition < windowHeight - 150) {
+                element.style.animationPlayState = 'running';
+            }
+        });
+    };
+
+    window.addEventListener('scroll', animateOnScroll, { passive: true });
+    window.addEventListener('load', animateOnScroll);
+});
+document.addEventListener('DOMContentLoaded', function() {
+    // Create canvas for 3D background
+    const section = document.querySelector('.products');
+    if (!section) return;
+    
+    // Remove any existing canvas
+    const existingCanvas = section.querySelector('canvas');
+    if (existingCanvas) existingCanvas.remove();
+    
+    const canvas = document.createElement('canvas');
+    canvas.style.position = 'absolute';
+    canvas.style.top = '0';
+    canvas.style.left = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.zIndex = '1';
+    canvas.style.opacity = '0.6';
+    canvas.style.pointerEvents = 'none'; // Allow clicking through canvas
+    section.insertBefore(canvas, section.firstChild);
+    
+    // Set canvas dimensions
+    function resizeCanvas() {
+        canvas.width = section.offsetWidth;
+        canvas.height = section.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    
+    // 3D Particle Animation
+    const ctx = canvas.getContext('2d');
+    const particles = [];
+    const particleCount = 150;
+    const colors = ['#2a5f8a', '#3a7fb8', '#4a8bc9', '#6c757d', '#e9ecef'];
+    
+    class Particle {
+        constructor() {
+            this.reset();
+            this.angle = Math.random() * Math.PI * 2;
+        }
+        
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 3 + 1;
+            this.speedX = Math.random() * 3 - 1.5;
+            this.speedY = Math.random() * 3 - 1.5;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.originalZ = Math.random() * 5;
+            this.z = this.originalZ;
+        }
+        
+        update() {
+            this.angle += 0.01;
+            this.z = this.originalZ + Math.sin(this.angle) * 2;
+            
+            this.x += this.speedX * (this.z/5);
+            this.y += this.speedY * (this.z/5);
+            
+            if (this.x > canvas.width + 20 || this.x < -20 || 
+                this.y > canvas.height + 20 || this.y < -20) {
+                this.reset();
+            }
+        }
+        
+        draw() {
+            const size = Math.max(1, this.size * (this.z/5));
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    
+    // Create particles
+    for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+    }
+    
+
+    
+    // Animation loop
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw gradient background
+        const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        gradient.addColorStop(0, '#f8f9fa10');
+        gradient.addColorStop(1, '#e9ecef10');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Update and draw particles
+        particles.forEach(p => p.update());
+        drawConnections();
+        particles.forEach(p => p.draw());
+        
+        requestAnimationFrame(animate);
+    }
+    
+    // Start animation
+    animate();
+});
+
+    </script>
+</body>
+</html>
+
+
+
+
